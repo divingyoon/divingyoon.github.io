@@ -28,6 +28,18 @@ links:
   linkedin: ""
   cv: ""
 
+# 소개 아래 기관 로고 줄. 로고를 바꾸려면 그림을 assets/img/logos/ 에 넣고 img 를 고친다. 목록을 비우면(logos: []) 줄이 안 나온다.
+logos:
+  - name: { en: Konkuk University, ko: 건국대학교 }
+    img: /assets/img/logos/konkuk.png
+    url: https://www.konkuk.ac.kr
+  - name: { en: ARM Lab. (Advanced Robotics & Mechatronics Lab.), ko: ARM Lab. }
+    img: /assets/img/logos/armlab.png
+    url: https://sites.google.com/view/i-smlab
+  - name: { en: KITECH (Korea Institute of Industrial Technology), ko: 한국생산기술연구원(KITECH) }
+    img: /assets/img/logos/kitech.png
+    url: https://www.kitech.re.kr
+
 interests:
   en:
     - Reinforcement Learning

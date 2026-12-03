@@ -246,11 +246,18 @@ a:hover { background-color: var(--mint-soft); }
   font-weight: 500;
 }
 
+/* 기관 로고 줄. 어두운 화면에서만 흰 칩(로고 색이 묻히지 않게) */
+.about .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.logos a { display: inline-flex; padding: 6px 10px; border-radius: 3px; text-decoration: none; background-color: light-dark(transparent, #ffffff); }
+.logos img { height: 36px; width: auto; display: block; }
+
 @media (max-width: 850px) {
   .container { flex-direction: column; padding: 30px 20px; }
   .sidebar { width: 100%; position: static; margin-bottom: 30px; padding: 0; border-bottom: 1px solid var(--border); }
   .lang { position: absolute; top: 30px; right: 20px; line-height: 22.5px; }
   :root { --photo-w: 120px; --photo-h: 160px; }
   .profile { margin-left: 16px; }
+  .about .logos { gap: 10px 18px; }
+  .logos img { height: 28px; }
 }
 a.paper-title { text-decoration-color: var(--mint); text-decoration-thickness: 2px; }

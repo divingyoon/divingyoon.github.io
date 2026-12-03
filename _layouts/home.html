@@ -14,6 +14,13 @@ layout: default
     {%- for l in p.links %}{% assign k = l[0] %}{% if l[1] != "" %}{{ sep }}<a href="{{ l[1] }}">{{ ui.link_names[k] }}</a>{% endif %}{% endfor -%}
     {%- if p.lab.url != "" %}{{ sep }}<a href="{{ p.lab.url }}">{{ ui.lab[L] }}</a>{% endif -%}
   </p>
+  {%- if p.logos.size > 0 %}
+  <p class="logos">
+    {%- for o in p.logos %}
+    <a href="{{ o.url }}"><img src="{{ o.img | relative_url }}" alt="{{ o.name[L] | escape }}"></a>
+    {%- endfor %}
+  </p>
+  {%- endif %}
 </section>
 
 <section id="interests">

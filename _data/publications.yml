@@ -5,7 +5,7 @@
 #   authors: 저자1, 저자2, Yoon-Gi Ku, 저자4     # profile.yml 의 name_variants 와 같은 표기는 자동으로 굵게
 #   venue: 학술지·학회 이름 (권·호·쪽 포함 가능)
 #   year: 2026
-#   type: journal            # journal / conference / demo 중 하나
+#   type: journal            # journal / conference / demo / poster 중 하나
 #   title_in_korean: true    # (선택) 제목이 한국어뿐이면 영어 페이지에 "(in Korean)" 이 붙는다
 #   award:                   # (선택) 수상
 #     en: Best Paper Award
@@ -39,3 +39,22 @@
   award:
     en: Excellent Demo Paper Award
     ko: 데모논문 우수상
+
+- title: 심층 강화학습 기반 양팔 로봇 물 붓기
+  authors: 구윤기, 이용준, 지상민, 양태헌, 표동범
+  venue: 제4회 한국햅틱스학회
+  year: 2026
+  type: poster
+  title_in_korean: true
+
+- title: Design of a Robotic Hand integrated with Multi-Axis Skin Sensors for Agricultural Harvesting
+  authors: Yong-Jun Lee, Yoon-Gi Ku, Tae-Heon Yang, Junsang Yoo, Jaehyeon Kang, Kwang-Eun Ko, Kwang-Hee Lee, Dongbum Pyo
+  venue: IROS 2025 Late Breaking Results
+  year: 2025
+  type: poster
+
+- title: Wide-Range Force/Torque Detection on a Robot Fingertip Using a Compliant Spring–Polymer
+  authors: Yoon-Gi Ku, Jaeha Park, Joon Hyeok Kang, Ji Woo Sim, Tae-Heon Yang, Dongbum Pyo
+  venue: ICCAS 2025
+  year: 2025
+  type: poster

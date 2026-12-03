@@ -12,7 +12,8 @@
 | 소개 글(영어) | `index.md` |
 | 소개 글(한국어) | `ko/index.md` |
 | 소식 | `_data/news.yml` (최신을 맨 위에) |
-| 논문 | `_data/publications.yml` (최신을 맨 위에) |
+| 논문 | `_data/publications.yml` (최신을 맨 위에). 종류 `type` 은 journal·conference·demo·poster |
+| 기관 로고 | 그림은 `assets/img/logos/` 에, 목록은 `_data/profile.yml` 의 `logos:` (비우면 줄이 숨는다) |
 | 프로젝트 | `_data/projects.yml` (비어 있으면 구역과 메뉴가 숨는다) |
 | 메뉴·구역 이름 같은 고정 문구 | `_data/ui.yml` |
 | 사진 | `assets/img/profile.jpg` 를 같은 이름으로 덮어쓴다(세로 3:4 권장) |

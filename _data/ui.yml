@@ -17,6 +17,7 @@ type:
   journal:    { en: Journal,            ko: 학술지 }
   conference: { en: Conference,         ko: 학회 }
   demo:       { en: Demo,               ko: 데모 }
+  poster:     { en: Poster,             ko: 포스터 }
 
 link_names:
   github:   GitHub
