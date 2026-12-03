@@ -30,22 +30,20 @@
   links:
     doi: https://doi.org/10.1088/1361-665x/ae59d4
 
-- title: 로봇파지를 위한 벤딩 인지 초해상도 기반 메쉬 강화 유연 촉각 센싱
+- title: Mesh-Enhanced Flexible Tactile Sensing with Bending-Aware Super-Resolution for Robotic Grasping
   authors: 구윤기, 김민섭, 지상민, 김동규, 표동범*, 양태헌*
   venue: 제4회 한국햅틱스학회
   year: 2026
   type: demo
-  title_in_korean: true
   award:
     en: Excellent Demo Paper Award
     ko: 데모논문 우수상
 
-- title: 심층 강화학습 기반 양팔 로봇 물 붓기
+- title: Bimanual Robotic Water Pouring Using Deep Reinforcement Learning
   authors: 구윤기, 이용준, 지상민, 양태헌, 표동범
   venue: 제4회 한국햅틱스학회
   year: 2026
   type: poster
-  title_in_korean: true
 
 - title: Design of a Robotic Hand integrated with Multi-Axis Skin Sensors for Agricultural Harvesting
   authors: Yong-Jun Lee, Yoon-Gi Ku, Tae-Heon Yang, Junsang Yoo, Jaehyeon Kang, Kwang-Eun Ko, Kwang-Hee Lee, Dongbum Pyo
