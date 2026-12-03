@@ -1,0 +1,19 @@
+# 학력·경력. 위에 있는 것이 화면에서도 위에 나온다(최근을 맨 위에).
+# 목록이 비면 이 구역과 메뉴 항목이 화면에 나오지 않는다.
+# period 는 화면에 쓰인 그대로 나온다. 기간이 영어·한국어로 같아도 둘 다 적는다.
+#
+# - period: { en: 2025 – Present, ko: 2025 – 현재 }
+#   en: Position or degree, Department, Institution
+#   ko: 기관 학과 과정
+
+- period: { en: 2025 – Present, ko: 2025 – 현재 }
+  en: Integrated M.S.-Ph.D. Student, Department of Mechanical Engineering, Konkuk University
+  ko: 건국대학교 기계공학과 석박사 통합과정
+
+- period: { en: 2024.07 – 2027, ko: 2024.07 – 2027 }
+  en: Student Researcher, Human-Centric Robots R&D Department, Korea Institute of Industrial Technology (KITECH)
+  ko: 한국생산기술연구원(KITECH) 학연장학생
+
+- period: { en: 2019 – 2025, ko: 2019 – 2025 }
+  en: B.S. in Mechanical Engineering, Konkuk University
+  ko: 건국대학교 기계공학과 학사

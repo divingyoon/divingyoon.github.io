@@ -160,6 +160,9 @@ ul:not(.sidebar-list) li {
 ul.tight li { margin-bottom: 8px; }
 ul.news li { padding-left: 0; margin-bottom: 12px; }
 .date { font-family: var(--header-font); font-size: 14px; font-weight: 600; color: var(--meta); margin-right: 8px; }
+/* 기간 칸 폭은 '2025 – Present' 한 줄에 맞춘 고정값이라 세 줄의 글 시작이 맞는다 */
+ul.experience li { display: flex; align-items: baseline; }
+ul.experience .date { flex: 0 0 8em; margin-right: 12px; }
 
 .li-number {
   position: absolute;
@@ -259,5 +262,7 @@ a:hover { background-color: var(--mint-soft); }
   .profile { margin-left: 16px; }
   .about .logos { gap: 10px 18px; }
   .logos img { height: 28px; }
+  ul.experience li { flex-direction: column; }
+  ul.experience .date { flex: none; }
 }
 a.paper-title { text-decoration-color: var(--mint); text-decoration-thickness: 2px; }

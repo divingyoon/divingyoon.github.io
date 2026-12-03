@@ -35,6 +35,9 @@
       <ul class="sidebar-list">
         <li><a href="{{ home }}#about">{{ ui.about[L] }}</a></li>
         <li><a href="{{ home }}#interests">{{ ui.interests[L] }}</a></li>
+        {%- if site.data.experience.size > 0 %}
+        <li><a href="{{ home }}#experience">{{ ui.experience_menu[L] }}</a></li>
+        {%- endif %}
         <li><a href="{{ home }}#news">{{ ui.news[L] }}</a></li>
         <li><a href="{{ home }}#publications">{{ ui.publications[L] }}</a></li>
         {%- if site.data.projects.size > 0 %}

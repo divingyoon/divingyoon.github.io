@@ -4,13 +4,14 @@
 
 ## 글 고치기
 
-글은 `_data/` 의 파일 다섯 개에만 있다. 파일 맨 위 주석에 항목 모양이 적혀 있으니 그대로 따라 쓰면 된다.
+글은 `_data/` 의 파일 여섯 개에만 있다. 파일 맨 위 주석에 항목 모양이 적혀 있으니 그대로 따라 쓰면 된다.
 
 | 바꿀 것 | 파일 |
 | --- | --- |
 | 이름·직위·소속·이메일·주소·링크(GitHub, Scholar 등)·연구 관심사 | `_data/profile.yml` |
 | 소개 글(영어) | `index.md` |
 | 소개 글(한국어) | `ko/index.md` |
+| 학력·경력 | `_data/experience.yml` (비어 있으면 구역과 메뉴가 숨는다) |
 | 소식 | `_data/news.yml` (최신을 맨 위에) |
 | 논문 | `_data/publications.yml` (최신을 맨 위에). 종류 `type` 은 journal·conference·demo·poster |
 | 기관 로고 | 그림은 `assets/img/logos/` 에, 목록은 `_data/profile.yml` 의 `logos:` (비우면 줄이 숨는다) |

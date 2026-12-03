@@ -3,6 +3,8 @@
 navigation:  { en: Navigation,          ko: 바로 가기 }
 about:       { en: About,               ko: 소개 }
 interests:   { en: Research Interests,  ko: 연구 관심사 }
+experience:  { en: Education & Experience, ko: 학력·경력 }
+experience_menu: { en: Experience,     ko: 학력·경력 }   # 왼쪽 메뉴용. 구역 제목을 그대로 쓰면 메뉴에서 두 줄로 꺾인다
 news:        { en: News,                ko: 소식 }
 publications: { en: Publications,       ko: 논문 }
 projects:    { en: Projects,            ko: 프로젝트 }

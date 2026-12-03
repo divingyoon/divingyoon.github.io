@@ -32,6 +32,17 @@ layout: default
   </ul>
 </section>
 
+{%- if site.data.experience.size > 0 %}
+<section id="experience">
+  <h2 class="section-header">{{ ui.experience[L] | escape }}</h2>
+  <ul class="news experience">
+    {%- for e in site.data.experience %}
+    <li><span class="date">{{ e.period[L] }}</span><span>{{ e[L] | escape }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
 <section id="news">
   <h2 class="section-header">{{ ui.news[L] }}</h2>
   <ul class="news">
