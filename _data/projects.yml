@@ -1,0 +1,7 @@
+# 프로젝트 목록. 지금은 비어 있어서 Projects 구역과 메뉴 항목이 화면에 나오지 않는다.
+# 보이게 하려면 아래 예시 줄 앞의 "# " 를 지우고 내용을 바꾼다(항목이 하나라도 있으면 나타난다).
+#
+# - title: Project name
+#   en: One or two sentences in English.
+#   ko: 한국어로 한두 문장.
+#   link: https://example.com      # (선택) 비우거나 지우면 링크 없음

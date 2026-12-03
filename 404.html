@@ -1,0 +1,10 @@
+---
+layout: default
+permalink: /404.html
+---
+{%- assign ui = site.data.ui -%}
+<section>
+  <h2 class="section-header">{{ ui.not_found.title.en }}</h2>
+  <p>{{ ui.not_found.body.en }} <a href="{{ '/' | relative_url }}">{{ ui.not_found.home.en }}</a></p>
+  <p lang="ko">{{ ui.not_found.body.ko }} <a href="{{ '/ko/' | relative_url }}">{{ ui.not_found.home.ko }}</a></p>
+</section>

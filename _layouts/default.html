@@ -1,0 +1,71 @@
+<!doctype html>
+{%- assign L = page.lang | default: site.lang -%}
+{%- assign ui = site.data.ui -%}
+{%- assign p = site.data.profile -%}
+{%- if L == "ko" -%}{%- assign home = "/ko/" | relative_url -%}{%- else -%}{%- assign home = "/" | relative_url -%}{%- endif -%}
+<html lang="{{ L }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // 저장한 테마가 없으면 시스템 설정을 따른다. 저장소가 막힌 환경(사생활 모드 등)에서도 오류 없이 넘어간다.
+    var saved; try { saved = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    function toggleTheme() {
+      var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("theme", t); } catch (e) {}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="ko" href="{{ '/ko/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {% seo %}
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>{{ ui.navigation[L] }}</h2>
+      <ul class="sidebar-list">
+        <li><a href="{{ home }}#about">{{ ui.about[L] }}</a></li>
+        <li><a href="{{ home }}#interests">{{ ui.interests[L] }}</a></li>
+        <li><a href="{{ home }}#news">{{ ui.news[L] }}</a></li>
+        <li><a href="{{ home }}#publications">{{ ui.publications[L] }}</a></li>
+        {%- if site.data.projects.size > 0 %}
+        <li><a href="{{ home }}#projects">{{ ui.projects[L] }}</a></li>
+        {%- endif %}
+        <li><a href="{{ home }}#contact">{{ ui.contact[L] }}</a></li>
+      </ul>
+    </aside>
+
+    <main class="content-wrapper">
+      <header>
+        <div>
+          <h1 class="site-title"><a href="{{ home }}">{{ p.name[L] }}</a></h1>
+          <p class="subtitle">{{ p.title[L] }} · {{ p.affiliation[L] }}</p>
+        </div>
+        <div class="controls">
+          <nav class="lang" aria-label="{{ ui.lang_switch[L] }}">
+            <a href="{{ '/' | relative_url }}" hreflang="en" lang="en"{% if L == "en" %} aria-current="page"{% endif %}>EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ '/ko/' | relative_url }}" hreflang="ko" lang="ko"{% if L == "ko" %} aria-current="page"{% endif %}>KO</a>
+          </nav>
+          <button class="toggle-container" type="button" onclick="toggleTheme()" aria-label="{{ ui.theme_toggle[L] }}" title="{{ ui.theme_toggle[L] }}">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+      </header>
+
+      {{ content }}
+
+      <footer class="attribution">© {{ site.time | date: "%Y" }} {{ p.name[L] }}</footer>
+    </main>
+  </div>
+</body>
+</html>

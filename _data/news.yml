@@ -1,0 +1,10 @@
+# 소식. 위에 있는 것이 화면에서도 위에 나온다(최신을 맨 위에).
+# date 는 화면에 쓰인 그대로 나온다.
+#
+# - date: 2026.12
+#   en: English sentence.
+#   ko: 한국어 문장.
+
+- date: 2026.08
+  en: Received the Excellent Demo Paper Award at the 4th Korea Haptics Society conference.
+  ko: 제4회 한국햅틱스학회에서 데모논문 우수상을 받았습니다.

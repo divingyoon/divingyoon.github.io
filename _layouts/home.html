@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{%- assign L = page.lang | default: site.lang -%}
+{%- assign ui = site.data.ui -%}
+{%- assign p = site.data.profile -%}
+
+<section id="about" class="about">
+  <img class="profile" src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="{{ p.name[L] }}" width="200" height="267">
+  {{ content }}
+  <p class="paper-links">
+    {%- capture sep %}<span aria-hidden="true"> / </span>{% endcapture -%}
+    {%- if p.email != "" %}<a href="mailto:{{ p.email }}">{{ ui.email[L] }}</a>{% endif -%}
+    {%- for l in p.links %}{% assign k = l[0] %}{% if l[1] != "" %}{{ sep }}<a href="{{ l[1] }}">{{ ui.link_names[k] }}</a>{% endif %}{% endfor -%}
+    {%- if p.lab.url != "" %}{{ sep }}<a href="{{ p.lab.url }}">{{ ui.lab[L] }}</a>{% endif -%}
+  </p>
+</section>
+
+<section id="interests">
+  <h2 class="section-header">{{ ui.interests[L] }}</h2>
+  <ul class="tight">
+    {%- for i in p.interests[L] %}
+    <li>{{ i }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="news">
+  <h2 class="section-header">{{ ui.news[L] }}</h2>
+  <ul class="news">
+    {%- for n in site.data.news %}
+    <li><span class="date">{{ n.date }}</span> {{ n[L] }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section id="publications">
+  <h2 class="section-header">{{ ui.publications[L] }}</h2>
+  <ul>
+    {%- for pub in site.data.publications %}
+    {%- assign authors = pub.authors | escape -%}
+    {%- for v in p.name_variants -%}
+      {%- assign ve = v | escape -%}
+      {%- capture bold %}<b>{{ ve }}</b>{% endcapture -%}
+      {%- assign authors = authors | replace: ve, bold -%}
+    {%- endfor %}
+    <li>
+      <span class="li-number">{{ forloop.index }}.</span>
+      {%- assign first = pub.links | first -%}
+      {%- if first %}
+      <a class="paper-title" href="{{ first[1] }}">{{ pub.title }}</a>
+      {%- else %}
+      <span class="paper-title">{{ pub.title }}</span>
+      {%- endif %}
+      {%- if pub.title_in_korean and ui.in_korean[L] != "" %} <span class="paper-note">{{ ui.in_korean[L] }}</span>{% endif %}
+      <span class="authors">{{ authors }}</span>
+      <span class="paper-meta"><span class="type">{{ ui.type[pub.type][L] }}</span> · {{ pub.venue }}, {{ pub.year }}
+        {%- if pub.award %} <span class="award-note">{{ pub.award[L] }}</span>{% endif %}</span>
+      {%- if pub.links %}
+      <span class="paper-links">
+        {%- for l in pub.links %}{% unless forloop.first %}<span aria-hidden="true"> / </span>{% endunless %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% endfor -%}
+      </span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+{%- if site.data.projects.size > 0 %}
+<section id="projects">
+  <h2 class="section-header">{{ ui.projects[L] }}</h2>
+  <ul>
+    {%- for pr in site.data.projects %}
+    <li>
+      <span class="li-number">{{ forloop.index }}.</span>
+      {%- if pr.link and pr.link != "" %}
+      <a class="paper-title" href="{{ pr.link }}">{{ pr.title }}</a>
+      {%- else %}
+      <span class="paper-title">{{ pr.title }}</span>
+      {%- endif %}
+      <span class="authors">{{ pr[L] }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section id="contact">
+  <h2 class="section-header">{{ ui.contact[L] }}</h2>
+  <ul class="sidebar-list">
+    <li>{{ ui.email[L] }}: <a href="mailto:{{ p.email }}">{{ p.email }}</a></li>
+    <li>{{ ui.lab[L] }}: <a href="{{ p.lab.url }}">{{ p.lab.name }}</a></li>
+    <li>{{ ui.address[L] }}: {{ p.address[L] }}</li>
+  </ul>
+</section>

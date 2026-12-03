@@ -1,0 +1,256 @@
+/* 색·글꼴·크기·폭은 모두 여기(:root) 한 곳에서 바꾼다. 값의 출처는 DESIGN.md. */
+:root {
+  color-scheme: light dark;            /* 테마를 고르지 않았으면 시스템 설정을 따른다 */
+  /* shortcut: light-dark() 는 Chrome 123·Safari 17.5·Firefox 120 이후만 읽는다. 더 옛 브라우저는 흰 바탕 검은 글자로 보인다. 옛 브라우저 방문이 많으면 @media (prefers-color-scheme) 판으로 바꾼다 */
+  --bg:     light-dark(#fdfcf7, #121212);
+  --text:   light-dark(#1a1a1b, #e8e8e8);
+  --meta:   light-dark(#555555, #999999);
+  --hover:  light-dark(#666666, #aaaaaa);
+  --border: light-dark(#e0ddd0, #333333);
+  --mint:   #23b399;                   /* 강조색. 글자색으로는 쓰지 않는다(밝은 배경에서 대비 부족) */
+  --mint-soft: rgb(35 179 153 / 0.15);
+  --on-mint: #121212;
+
+  --body-font: "Newsreader", "Times New Roman", Times, "Pretendard Variable", serif;
+  --header-font: "Inter", "Helvetica Neue", Helvetica, Arial, "Pretendard Variable", sans-serif;
+  --base-font-size: 19px;
+  --line-height: 1.5;
+
+  --container: 960px;
+  --sidebar: 190px;
+  --content: 650px;
+  --photo-w: 200px;
+  --photo-h: 267px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+:root:lang(ko) {
+  --body-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--body-font);
+  font-size: var(--base-font-size);
+  line-height: var(--line-height);
+  color: var(--text);
+  background-color: var(--bg);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+:lang(ko) { word-break: keep-all; }
+
+.container {
+  display: flex;
+  width: 100%;
+  max-width: var(--container);
+  padding: 50px 30px;
+  position: relative;
+}
+
+/* 왼쪽 메뉴 */
+.sidebar {
+  width: var(--sidebar);
+  flex-shrink: 0;
+  padding-right: 30px;
+  position: sticky;
+  top: 50px;
+  height: fit-content;
+}
+.sidebar h2 {
+  font-family: var(--header-font);
+  font-size: 15px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+.sidebar-list {
+  list-style: none;
+  font-size: 15px;
+  color: var(--meta);
+  font-family: var(--header-font);
+  font-weight: 500;
+}
+.sidebar-list li { margin-bottom: 14px; }
+.sidebar .sidebar-list a { text-decoration: none; color: inherit; }
+.sidebar .sidebar-list a:hover { color: var(--text); text-decoration: underline 2px var(--mint); text-underline-offset: 3px; }
+
+/* 본문 */
+.content-wrapper { flex-grow: 1; max-width: var(--content); min-width: 0; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 60px;
+}
+h1.site-title {
+  font-family: var(--body-font);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h1.site-title a { color: inherit; text-decoration: none; }
+.subtitle {
+  font-family: var(--header-font);
+  font-size: 15px;
+  color: var(--meta);
+  margin: 4px 0 0;
+  text-align: left;
+}
+.controls { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+
+/* 언어 전환 */
+.lang { font-family: var(--header-font); font-size: 15px; font-weight: 500; color: var(--meta); }
+.lang a { color: inherit; text-decoration: none; }
+.lang a[aria-current="page"] { color: var(--text); font-weight: 600; text-decoration: underline 2px var(--mint); text-underline-offset: 3px; }
+.lang a:hover { color: var(--text); }
+
+/* 테마 전환 */
+.toggle-container {
+  cursor: pointer;
+  width: 40px;
+  height: 20px;
+  background-color: transparent;
+  border: 1.5px solid var(--text);
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+.toggle-knob {
+  width: 12px;
+  height: 12px;
+  background-color: var(--mint);
+  border-radius: 50%;
+  position: absolute;
+  left: 3px;
+}
+:root[data-theme="dark"] .toggle-knob { transform: translateX(19px); }
+.toggle-container:focus-visible, a:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+p {
+  margin-bottom: 24px;
+  text-align: justify;
+  font-size: var(--base-font-size);
+}
+
+h2.section-header {
+  font-family: var(--header-font);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 50px;
+  margin-bottom: 20px;
+}
+
+ul:not(.sidebar-list) { list-style: none; padding: 0; margin-bottom: 30px; }
+ul:not(.sidebar-list) li {
+  margin-bottom: 26px;
+  position: relative;
+  padding-left: 30px;
+  font-size: 17px;
+}
+ul.tight li { margin-bottom: 8px; }
+ul.news li { padding-left: 0; margin-bottom: 12px; }
+.date { font-family: var(--header-font); font-size: 14px; font-weight: 600; color: var(--meta); margin-right: 8px; }
+
+.li-number {
+  position: absolute;
+  left: 0;
+  font-size: 14px;
+  color: var(--meta);
+  font-family: var(--header-font);
+  font-weight: 600;
+}
+
+.paper-title {
+  font-weight: 700;
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 1.05em;
+}
+.paper-note { font-size: 15px; color: var(--meta); font-style: italic; }
+.authors { display: block; font-size: 15px; color: var(--meta); margin-top: 2px; }
+.authors b { color: var(--text); white-space: nowrap; }
+
+.paper-links {
+  display: block;
+  font-family: var(--header-font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--meta);
+  margin-top: 4px;
+  text-transform: lowercase;
+  text-align: left;            /* 참고의 opacity 0.8 은 밝은 화면 대비 4.4:1 이라 뺐다 */
+}
+.paper-links a { text-decoration: none; color: inherit; }
+.paper-links a:hover { text-decoration: underline 2px var(--mint); text-underline-offset: 3px; }
+
+.paper-meta {
+  display: block;
+  font-size: 15px;
+  color: var(--meta);
+  margin-top: 2px;
+  font-style: italic;
+}
+.paper-meta .type { font-style: normal; }
+
+.award-note {
+  font-weight: 700;
+  font-style: normal;
+  color: var(--on-mint);
+  background: var(--mint);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-family: var(--header-font);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* 링크: 본문색 굵게 + 민트 밑줄 */
+a {
+  color: var(--text);
+  text-decoration: underline 2px var(--mint);
+  text-underline-offset: 3px;
+}
+a:hover { background-color: var(--mint-soft); }
+.content-wrapper .sidebar-list a { color: inherit; }
+
+/* 소개 사진(yukezhu.me 배치) */
+.about { display: flow-root; }
+.about p { text-align: left; }   /* 사진 옆 좁은 단에서 양쪽 맞춤은 낱말 사이가 크게 벌어진다 */
+.profile {
+  float: right;
+  width: var(--photo-w);
+  height: var(--photo-h);
+  object-fit: cover;
+  margin: 0 0 16px 30px;
+  background: var(--border);
+}
+
+.attribution {
+  margin-top: 80px;
+  font-size: 13px;
+  color: var(--meta);
+  font-family: var(--header-font);
+  font-weight: 500;
+}
+
+@media (max-width: 850px) {
+  .container { flex-direction: column; padding: 30px 20px; }
+  .sidebar { width: 100%; position: static; margin-bottom: 30px; padding: 0; border-bottom: 1px solid var(--border); }
+  .lang { position: absolute; top: 30px; right: 20px; line-height: 22.5px; }
+  :root { --photo-w: 120px; --photo-h: 160px; }
+  .profile { margin-left: 16px; }
+}
+a.paper-title { text-decoration-color: var(--mint); text-decoration-thickness: 2px; }

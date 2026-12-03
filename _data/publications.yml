@@ -1,0 +1,41 @@
+# 논문 목록. 위에 있는 것이 화면에서도 위에 나온다(최신을 맨 위에).
+#
+# 항목 하나의 모양:
+# - title: 논문 제목
+#   authors: 저자1, 저자2, Yoon-Gi Ku, 저자4     # profile.yml 의 name_variants 와 같은 표기는 자동으로 굵게
+#   venue: 학술지·학회 이름 (권·호·쪽 포함 가능)
+#   year: 2026
+#   type: journal            # journal / conference / demo 중 하나
+#   title_in_korean: true    # (선택) 제목이 한국어뿐이면 영어 페이지에 "(in Korean)" 이 붙는다
+#   award:                   # (선택) 수상
+#     en: Best Paper Award
+#     ko: 최우수논문상
+#   links:                   # (선택) 이름: 주소. 여러 개 가능
+#     doi: https://doi.org/...
+#     pdf: https://...
+
+- title: A Large-Area Broadband Multimodal Dual-Resonant Haptic Device for Bidirectional Telerobotic and Augmented Interactions
+  authors: Jihun Son, Joon Hyeok Kang, Jaeha Park, Yoon-Gi Ku, Yongjun Lee, Jinhyung Kim, Minjin Kim, Jun Hyeok Lee, Junsik Shin, Minwoo Song, Gui Won Hwang, Dongbum Pyo, Gwanghyun Jo, Jeong-Hoi Koo, Young-Min Kim, Changhyun Pang, Tae-Heon Yang
+  venue: Advanced Science 13(34)
+  year: 2026
+  type: journal
+  links:
+    doi: https://doi.org/10.1002/advs.75103
+
+- title: "Application of electrorheological fluids for vibrotactile transmission tuning: an experimental evaluation"
+  authors: Jaeha Park, Joon Hyeok Kang, Jun Hyeok Lee, Yoon-Gi Ku, Jeong-Hoi Koo, Hyeok Jin Jang, Dae Seon Lee, Tae-Heon Yang
+  venue: Smart Materials and Structures 35(4), 045036
+  year: 2026
+  type: journal
+  links:
+    doi: https://doi.org/10.1088/1361-665x/ae59d4
+
+- title: 로봇파지를 위한 벤딩 인지 초해상도 기반 메쉬 강화 유연 촉각 센싱
+  authors: 구윤기, 김민섭, 지상민, 김동규, 표동범*, 양태헌*
+  venue: 제4회 한국햅틱스학회
+  year: 2026
+  type: demo
+  title_in_korean: true
+  award:
+    en: Excellent Demo Paper Award
+    ko: 데모논문 우수상

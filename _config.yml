@@ -1,0 +1,36 @@
+# 사이트 전체 설정. 보통은 고칠 일이 없다. 고친 뒤에는 로컬 서버를 다시 켜야 반영된다.
+title: Yoon-Gi Ku
+description: Integrated M.S.-Ph.D. student at ARM Lab., Konkuk University. Reinforcement learning and tactile sensing for robot hands.
+url: https://divingyoon.github.io
+baseurl: ""
+lang: en
+locale: en_US
+
+# 공유 미리보기(카카오톡·슬랙·트위터 등)에 뜨는 그림
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/profile.jpg
+
+author:
+  name: Yoon-Gi Ku
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - scripts
+  - _shots
+  - DESIGN.md
+  - DEVIATIONS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
